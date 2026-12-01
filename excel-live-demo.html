@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071320"><meta name="description" content="Try an interactive Excel-style sales dashboard demo with fictional data. Filter by category and status, view live metrics and inspect records. Nothing is uploaded.">
+<title>Interactive Dashboard Demo | OpsFlow Labs</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:#08121d;color:#f0f7fa}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse 700px 380px at 85% -5%,#184e4c88,transparent),#08121d}a{color:#a1f5db;text-decoration:none}button,select{font:inherit}button{cursor:pointer}
+.wrap{max-width:1200px;padding:0 24px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:25px 0;border-bottom:1px solid #273c4b;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:850;letter-spacing:-.04em;color:#fff}.brand span{color:#93edce}.links{display:flex;gap:22px;font-size:13px;flex-wrap:wrap;color:#bdd2df}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #315c58;background:#102c32;border-radius:50px;padding:7px 13px;color:#a1f0d5;font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.12em}
+.hero{padding:55px 0 35px}.hero h1{font-size:clamp(35px,5.6vw,64px);letter-spacing:-.058em;line-height:1.08;max-width:850px;margin:18px 0}.hero h1 em{font-style:normal;background:linear-gradient(100deg,#dffff3,#75ebc8);color:transparent;background-clip:text}.hero p{font-size:17px;line-height:1.7;max-width:810px;color:#b1cbd4}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.button{border:1px solid #416472;background:#183441;color:#ecf8f9;border-radius:12px;padding:12px 17px;font-weight:750;display:inline-flex;gap:9px;align-items:center;justify-content:center}.button.primary{border-color:#a0eecf;background:#a0eecf;color:#092b27}.button:hover{filter:brightness(1.12)}
+.panel{border:1px solid #2d4555;background:linear-gradient(145deg,#102636,#0c1d2a);border-radius:20px;box-shadow:0 20px 70px #02090e88;overflow:hidden}
+.head{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;gap:15px;border-bottom:1px solid #253e4d;flex-wrap:wrap}.head h2{font-size:19px;margin:0}.small{color:#9db7c4;font-size:12px}.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.filters label{font-size:12px;color:#b5cbd5}
+select{background:#091b2b;color:#edf6fa;border:1px solid #3b5a68;border-radius:9px;padding:9px 13px;min-width:130px}
+.inner{padding:24px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.metric{padding:20px;border-radius:14px;border:1px solid #294657;background:#091d2d}.metric span{display:block;color:#aac4d0;font-size:12px}.metric strong{font-size:clamp(19px,3vw,29px);display:block;letter-spacing:-.045em;margin-top:7px}.metric .tip{color:#8deacb;font-size:11px;margin-top:4px}
+.content{display:grid;grid-template-columns:1.35fr .85fr;gap:17px;margin-top:17px}.card{border:1px solid #294557;background:#0b2131;padding:21px;border-radius:14px}.card h3{font-size:15px;margin:0 0 20px}.bars{display:grid;gap:19px}
+.bar-row{display:grid;grid-template-columns:115px minmax(0,1fr) 75px;align-items:center;gap:12px;font-size:12px;color:#c6dbe2}.bar-track{height:10px;border-radius:20px;background:#173448;overflow:hidden}.bar-fill{height:100%;width:0;background:linear-gradient(90deg,#43a795,#9bf0c9);border-radius:20px;transition:width .2s}
+.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;color:#bcd1d8}.key{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#82dfbe}.key.pending{background:#f4bb70}
+.table-wrap{overflow-x:auto}.data-table{border-collapse:collapse;width:100%;min-width:590px}.data-table th{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:#8eacbc;text-align:left}.data-table td,.data-table th{padding:13px 12px;border-bottom:1px solid #244253;font-size:13px}.data-table td{color:#dfedf3}.status{display:inline-block;font-size:11px;padding:4px 9px;border-radius:30px;background:#1b4b42;color:#a8efd1}.status.pending{background:#513b28;color:#f6cc8b}
+.proof{padding:25px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.proof article{border:1px solid #24404f;background:#0b1e2d;padding:19px;border-radius:13px}.proof strong{font-size:14px}.proof p{font-size:13px;color:#a8bfcb;line-height:1.7}
+.bottom{margin:30px 0 65px;padding:35px;border:1px solid #2d5a58;border-radius:20px;background:linear-gradient(100deg,#16413d,#112d3a)}.bottom h2{font-size:clamp(24px,4vw,33px);margin:0 0 7px}.bottom p{color:#c3d9d9;margin:0 0 19px}.notice{font-size:12px;color:#98b6c2;margin-top:20px}footer{border-top:1px solid #2e4757;padding:23px 0 32px;color:#8babbc;font-size:12px}
+@media(max-width:850px){.content{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.proof{grid-template-columns:1fr}}@media(max-width:480px){.wrap{padding:0 16px}.hero{padding-top:36px}.inner{padding:14px}.metric{padding:15px}.bar-row{grid-template-columns:85px minmax(0,1fr) 60px;gap:7px}.head{padding:17px}.bottom{padding:23px}}
+</style></head><body><div class="wrap">
+<header class="top"><a class="brand" href="./">◈ OpsFlow <span>Labs</span></a><nav class="links"><a href="./excel-reporting.html">Excel service</a><a href="./">Home</a><a href="./admissionrelay.html">AdmissionRelay</a></nav></header>
+<section class="hero"><span class="pill">● Live interactive demo · Fictional data</span><h1>Go from messy data to <em>decisions that make sense.</em></h1><p>Try the dashboard yourself. Change filters and watch sales, paid revenue, outstanding payments and category breakdowns update instantly. The calculations run in your browser on a small fictional dataset—no account, upload or payment.</p><div class="actions"><a class="button primary" href="#dashboard">Try the live dashboard ↓</a><a class="button" href="./excel-pilot-fictional-sample.csv" download>Download the fictional CSV</a></div></section>
+<main class="panel" id="dashboard"><div class="head"><div><h2>Sales performance overview</h2><span class="small">Interactive product demonstration · 4 invented orders</span></div><div class="filters"><label for="category">Category</label><select id="category"><option value="all">All categories</option><option>Office Supplies</option><option>Training</option><option>Accessories</option><option>Software</option></select><label for="status">Payment</label><select id="status"><option value="all">All statuses</option><option>Paid</option><option>Pending</option></select><button class="button" type="button" id="reset">Reset</button></div></div>
+<div class="inner"><div class="metrics"><div class="metric"><span>Orders</span><strong id="orders">4</strong><div class="tip">Filtered records</div></div><div class="metric"><span>Gross sales</span><strong id="gross">₹7,850</strong><div class="tip">Including pending</div></div><div class="metric"><span>Paid revenue</span><strong id="paid">₹5,600</strong><div class="tip">Status marked paid</div></div><div class="metric"><span>Pending amount</span><strong id="pending">₹2,250</strong><div class="tip">Awaiting payment</div></div></div>
+<div class="content"><section class="card"><h3>Revenue by category</h3><div id="bars" class="bars"></div></section><section class="card"><h3>Payment status</h3><div class="legend"><div><i class="key"></i>Paid <strong id="paid-count">3</strong></div><div><i class="key pending"></i>Pending <strong id="pending-count">1</strong></div></div><div style="margin-top:24px;border-radius:20px;height:16px;overflow:hidden;background:#543e30"><div id="paid-bar" style="height:100%;width:75%;background:#85e4c2;transition:width .2s"></div></div><p class="small" id="mix" style="line-height:1.7;margin-top:18px">3 of 4 orders paid</p></section></div>
+<section class="card" style="margin-top:17px"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3 style="margin:0 0 12px">Order records</h3><span class="small" id="row-count">Showing 4 of 4</span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Order</th><th>Date</th><th>Category</th><th>Source</th><th>Gross</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div><p class="small">Records are fictional. No real customer transactions or revenue are displayed.</p></section></div></main>
+<section class="proof"><article><strong>01 · Explore freely</strong><p>Filter by category and payment state. All figures recalculate without reloading.</p></article><article><strong>02 · No sensitive uploads</strong><p>The live demo uses only four invented orders. We don't ask you to submit business data.</p></article><article><strong>03 · Customise after scoping</strong><p>A real client dashboard is defined by their agreed files, metrics and reporting needs. This sample is not a promise of automated integration.</p></article></section>
+<section class="bottom"><h2>Want this clarity for your own spreadsheets?</h2><p>Our proposed <strong>₹2,999 one-time pilot</strong> includes a scoped Excel/CSV cleanup, a simple dashboard and a handover. Tell us what report you need before sending any confidential records.</p><div class="actions"><a class="button primary" href="./excel-reporting.html">See pilot scope &amp; pricing ↗</a><a class="button" href="mailto:opsflowlabs@gmail.com?subject=Excel%20dashboard%20fit%20check">Request a free fit check ↗</a></div><p class="notice">No service checkout is active yet. The existing Gumroad listing is a different product (AdmissionRelay), not this Excel pilot.</p></section>
+<footer>© OpsFlow Labs · Demo-only values · No account, database, external analytics or upload required on this page</footer></div>
+<script>
+(function(){
+"use strict";
+const records=[
+{id:"EX-001",date:"2026-11-01",category:"Office Supplies",channel:"Website",quantity:2,unit:450,status:"Paid"},
+{id:"EX-002",date:"2026-11-02",category:"Training",channel:"Referral",quantity:1,unit:1800,status:"Paid"},
+{id:"EX-003",date:"2026-11-03",category:"Accessories",channel:"Walk-in",quantity:3,unit:750,status:"Pending"},
+{id:"EX-004",date:"2026-11-04",category:"Software",channel:"WhatsApp",quantity:1,unit:2900,status:"Paid"}
+];
+const categories=["Office Supplies","Training","Accessories","Software"];
+const money=v=>"₹"+v.toLocaleString("en-IN");
+const $=id=>document.getElementById(id);
+const category=$("category"),status=$("status");
+function render(){
+const data=records.filter(r=>(category.value==="all"||r.category===category.value)&&(status.value==="all"||r.status===status.value));
+const total=data.reduce((s,r)=>s+r.quantity*r.unit,0),paid=data.filter(r=>r.status==="Paid"),pending=data.filter(r=>r.status==="Pending");
+const sum=a=>a.reduce((s,r)=>s+r.quantity*r.unit,0);
+$("orders").textContent=data.length;$("gross").textContent=money(total);$("paid").textContent=money(sum(paid));$("pending").textContent=money(sum(pending));
+$("paid-count").textContent=paid.length;$("pending-count").textContent=pending.length;
+$("paid-bar").style.width=(data.length?100*paid.length/data.length:0)+"%";
+$("mix").textContent=paid.length+" of "+data.length+" filtered orders marked paid";
+$("row-count").textContent="Showing "+data.length+" of "+records.length;
+const bars=$("bars");bars.textContent="";
+const sums=categories.map(c=>({name:c,value:sum(data.filter(r=>r.category===c))}));
+const max=Math.max(1,...sums.map(x=>x.value));
+for(const d of sums){const row=document.createElement("div");row.className="bar-row";const label=document.createElement("span");label.textContent=d.name;const track=document.createElement("div");track.className="bar-track";const fill=document.createElement("div");fill.className="bar-fill";fill.style.width=(d.value/max*100)+"%";track.appendChild(fill);const amount=document.createElement("strong");amount.style.textAlign="right";amount.textContent=money(d.value);row.append(label,track,amount);bars.appendChild(row)}
+const tbody=$("rows");tbody.textContent="";
+if(!data.length){const tr=document.createElement("tr");const td=document.createElement("td");td.colSpan=6;td.textContent="No sample orders match these filters.";tr.appendChild(td);tbody.appendChild(tr)}
+for(const r of data){const tr=document.createElement("tr");for(const value of [r.id,r.date,r.category,r.channel,money(r.quantity*r.unit)]){const td=document.createElement("td");td.textContent=value;tr.appendChild(td)}const td=document.createElement("td"),span=document.createElement("span");span.className=r.status==="Paid"?"status":"status pending";span.textContent=r.status;td.appendChild(span);tr.appendChild(td);tbody.appendChild(tr)}
+}
+category.addEventListener("change",render);status.addEventListener("change",render);
+$("reset").addEventListener("click",()=>{category.value="all";status.value="all";render();});render();
+})();
+</script></body></html>
