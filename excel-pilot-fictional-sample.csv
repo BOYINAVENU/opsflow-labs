@@ -1,0 +1,5 @@
+Order ID,Date,Category,Channel,Quantity,Unit Price INR,Revenue INR,Status
+EX-001,2026-11-01,Office Supplies,Website,2,450,900,Paid
+EX-002,2026-11-02,Training,Referral,1,1800,1800,Paid
+EX-003,2026-11-03,Accessories,Walk-in,3,750,2250,Pending
+EX-004,2026-11-04,Software,WhatsApp,1,2900,2900,Paid
